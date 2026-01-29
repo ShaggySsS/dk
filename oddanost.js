@@ -222,7 +222,7 @@ javascript:(()=>{try{
     panel.innerHTML=`
       <div class="head">
         <div class="title">
-          <span>Oddanost</span>
+          <span>Kalkulačka oddanosti</span>
           <span class="badge">DK</span>
         </div>
         <button class="close" title="Zavřít">✕</button>
@@ -296,7 +296,7 @@ javascript:(()=>{try{
   const body=panel.querySelector(".body");
   body.innerHTML=`
     <div class="big">
-      <div class="label">Odhad teď</div>
+      <div class="label">Odhadovaná oddanost</div>
       <div class="value">${estimatedFloor}</div>
     </div>
 
