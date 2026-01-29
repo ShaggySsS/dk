@@ -77,12 +77,12 @@ javascript:(()=>{try{
           || body.match(/Čas\s*[:\-]?\s*([0-9]{2}\.[0-9]{2}\.[0-9]{2,4}\s+[0-9]{2}:[0-9]{2}:[0-9]{2})/i);
     if(m) battleTime=parseCZ(m[1].trim());
   }
-  if(!battleTime || isNaN(battleTime.getTime())) throw new Error("Nenašel jsem čas boje (DD.MM.YYYY HH:MM:SS)");
+  if(!battleTime || isNaN(battleTime.getTime())) throw new Error("Nenašel jsem čas útoku (DD.MM.YYYY HH:MM:SS)");
 
   // ---------- compute loyalty now ----------
   const now=getServerNow();
   const hours=(now-battleTime)/(1000*60*60);
-  if(hours<0) throw new Error("Čas boje vychází v budoucnosti.");
+  if(hours<0) throw new Error("Čas útoku vychází v budoucnosti.");
 
   const estimated=Math.min(100, loyalty + hours*speed);
   const estimatedFloor=Math.floor(estimated);
@@ -301,15 +301,15 @@ javascript:(()=>{try{
     </div>
 
     <table>
-      <tr><td class="k">Šlechtici (odhad)</td><td class="v">${noblesText}</td></tr>
-      <tr><td class="k">Oddanost po boji</td><td class="v">${loyalty}</td></tr>
-      <tr><td class="k">Čas boje</td><td class="v">${fmtDate(battleTime)}</td></tr>
-      <tr><td class="k">Server čas</td><td class="v">${fmtDate(now)}</td></tr>
+      <tr><td class="k">Potřeba šlechticů (odhad)</td><td class="v">${noblesText}</td></tr>
+      <tr><td class="k">Oddanost po útoku</td><td class="v">${loyalty}</td></tr>
+      <tr><td class="k">Čas útoku</td><td class="v">${fmtDate(battleTime)}</td></tr>
+      <tr><td class="k">Serverový čas</td><td class="v">${fmtDate(now)}</td></tr>
       <tr><td class="k">Uběhlo (h)</td><td class="v">${hours.toFixed(2)}</td></tr>
-      <tr><td class="k">Rychlost</td><td class="v">${speed} / hod</td></tr>
+      <tr><td class="k">Rychlost regenerace</td><td class="v">${speed} / hod</td></tr>
     </table>
 
-    <div class="foot">Odhad počítá pokles 20–35 (průměr 27.5)</div>
+    <div class="foot">Odhad šlechty počítá pokles 20–35 (průměr 27.5)</div>
   `;
 
 }catch(err){
